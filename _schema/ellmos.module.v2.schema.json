@@ -380,6 +380,69 @@
         "$ref": "#/$defs/role"
       },
       "description": "Optional declarative agent roles. Omission preserves v2 compatibility. No activation or launch authorization is implied."
+    },
+    "languages": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$"
+      },
+      "description": "Optional supported documentation/UI language codes (PB-17)."
+    },
+    "docs": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional declarative documentation entrypoints and language coverage (PB-17).",
+      "properties": {
+        "entry": {
+          "$ref": "#/$defs/rolePath"
+        },
+        "readme": {
+          "$ref": "#/$defs/rolePath"
+        },
+        "doc_de": {
+          "$ref": "#/$defs/rolePath"
+        },
+        "core": {
+          "$ref": "#/$defs/rolePath"
+        },
+        "skill_entry": {
+          "$ref": "#/$defs/rolePath"
+        },
+        "cli_reference": {
+          "$ref": "#/$defs/rolePath"
+        },
+        "changelog": {
+          "$ref": "#/$defs/rolePath"
+        },
+        "languages": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$"
+          }
+        }
+      }
+    },
+    "ui": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional declarative GUI integration surface mapping (PB-7).",
+      "properties": {
+        "agent_only": {
+          "type": "boolean"
+        },
+        "surfaces": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^/[A-Za-z0-9._/?=&-]*$"
+          }
+        }
+      }
     }
   },
   "$defs": {
